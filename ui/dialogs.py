@@ -413,7 +413,9 @@ class PracticalWorkDialog(BaseDialog):
         try:
             max_score = int(self.max_var.get().strip())
         except ValueError:
-            messagebox.showwarning("Проверка", "Макс. балл должен быть числом.")
+            messagebox.showwarning(
+                "Проверка", "Макс. балл должен быть числом."
+            )
             return
         if not 1 <= max_score <= 100:
             messagebox.showwarning(

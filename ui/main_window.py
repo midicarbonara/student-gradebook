@@ -182,7 +182,9 @@ class GradebookApp:
             bar, textvariable=self.stream_search_var, width=22
         )
         search_entry.pack(side=tk.LEFT)
-        search_entry.bind("<KeyRelease>", lambda _e: self.refresh_stream_table())
+        search_entry.bind(
+            "<KeyRelease>", lambda _e: self.refresh_stream_table()
+        )
 
         ttk.Button(
             bar,
@@ -429,7 +431,9 @@ class GradebookApp:
 
     def _create_grade_treeview(self, parent: ttk.Frame) -> ttk.Treeview:
         tree = ttk.Treeview(parent, show="headings", selectmode="browse")
-        y_scroll = ttk.Scrollbar(parent, orient=tk.VERTICAL, command=tree.yview)
+        y_scroll = ttk.Scrollbar(
+            parent, orient=tk.VERTICAL, command=tree.yview
+        )
         x_scroll = ttk.Scrollbar(
             parent, orient=tk.HORIZONTAL, command=tree.xview
         )
